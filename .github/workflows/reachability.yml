@@ -1,0 +1,17 @@
+name: nyc reachability test
+
+# Throwaway test. Run it by hand (Actions tab -> Run workflow) a few times
+# at different hours. It only checks that GitHub's runners can reach nyc.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check nyc from a GitHub runner
+        run: bash check.sh
